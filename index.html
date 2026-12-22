@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى درو ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Tahoma, sans-serif;
+    background: linear-gradient(135deg, #ffb6c9, #ff5c91, #a83267);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: white;
+}
+
+.card {
+    width: 90%;
+    max-width: 420px;
+    padding: 35px 22px;
+    text-align: center;
+    background: rgba(255,255,255,0.17);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 25px;
+    box-shadow: 0 10px 40px #8b174b55;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.rose {
+    font-size: 55px;
+    margin: 15px;
+    animation: pulse 1.5s infinite;
+}
+
+p {
+    font-size: 17px;
+    line-height: 2;
+    margin: 12px 0;
+}
+
+button {
+    border: none;
+    background: white;
+    color: #e83e79;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    animation: appear 1s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="rose">🌹</div>
+
+    <h1>إلى درو ❤️</h1>
+
+    <p>
+        مش عارف أبدأ كلامي منين،
+        بس عارف إنك شخص غالي عندي
+        أكتر مما تتخيل.
+    </p>
+
+    <p>
+        وجودك في حياتي حاجة جميلة،
+        وبجد بعزك وبقدّرك جدًا ❤️
+    </p>
+
+    <p>
+        وبالمناسبة... أنا بغير عليك جامد 😂❤️
+        مش بحب حد ياخد مكانتي عندك،
+        ولا أحب أحس إني شخص عادي بالنسبالك.
+    </p>
+
+    <div class="rose">💗🌷💗</div>
+
+    <button onclick="showLove()">
+        دوس هنا يا درو ❤️
+    </button>
+
+    <div id="message">
+        <h2>عارفة إنتي إيه؟ 🥹</h2>
+        <p>
+            إنت من الناس اللي وجودها بيفرق،
+            واللي مهما قلت مش هعرف أوصف
+            مكانتها عندي.
+  
+        </p>
+        <h2>بحب وجودك يا درو ❤️</h2>
+        <p>خليك دايمًا بخير يا أجمل صدفة 🌹</p>
+  <h2> وبس احب اقولك انب بحبك جدا جدا واموووت فييكيي يا احلى من عرفت </h2>
+  <p> واهم حاجة تذاكري وتتفوقي وتفرحيني درو انتي جزء مني ويهمني نجاجك وتفوقك <p>
+    </div>
+
+</div>
+
+<script>
+function showLove() {
+    document.getElementById("message").style.display = "block";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💗","💕","🌹","💖"][Math.floor(Math.random()*5)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.animationDuration = (4 + Math.random()*5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
